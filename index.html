@@ -84,8 +84,8 @@
     }
 
     h1 {
-      font-size: 26px;
-      line-height: 1.35;
+      font-size: 25px;
+      line-height: 1.38;
       font-weight: 750;
       margin-bottom: 26px;
       color: #261c1f;
@@ -340,20 +340,20 @@
   <div class="card">
     <!-- BƯỚC 1: LỜI MỜI KÈM ẢNH MÈO "HÉ NHÔ SẾPP" -->
     <div class="step active" id="step1">
-      <div class="badge">for you</div>
+      <div class="badge">✨ for you ✨</div>
       <div class="gif-frame">
         <img id="introGif" src="" alt="Hé nhô sếpp cat" />
       </div>
-      <h1>Will you go on a date with me?</h1>
+      <h1>Cuối tuần này cho anh một cái hẹn với em được hong ? 🥺👉👈</h1>
       <div class="actions">
-        <button class="btn-primary" id="yesBtn">Yes</button>
+        <button class="btn-primary" id="yesBtn">Dạ</button>
         <button class="btn-secondary" id="noBtn">No</button>
       </div>
     </div>
 
     <!-- BƯỚC 2: CHỌN GIỜ -->
     <div class="step" id="step2">
-      <div class="badge">step 1 of 2</div>
+      <div class="badge">🕰️ step 1 of 2</div>
       <h2>Mấy giờ mình gặp nhau được nhỉ?</h2>
       <div class="date-tag">📅 Chủ Nhật, ngày 29/11/2026</div>
 
@@ -376,7 +376,7 @@
 
     <!-- BƯỚC 3: CHỌN ĐỊA ĐIỂM / MÓN + GỢI Ý TỪ SẾP -->
     <div class="step" id="step3">
-      <div class="badge">step 2 of 2</div>
+      <div class="badge">🥂 step 2 of 2</div>
       <h2>Hôm đó mình ăn gì cho hợp vibe?</h2>
       <div class="date-tag" id="selectedTimePreview">⏰ CN, 29/11/2026</div>
 
@@ -403,14 +403,13 @@
 
     <!-- BƯỚC 4: CHỐT HẠ & TỰ ĐỘNG GỬI THÔNG TIN -->
     <div class="step" id="step4">
-      <div class="badge">it's a date!</div>
-      <h2>Hẹn gặp nhau nhé!</h2>
+      <div class="badge">💘 it's a date!</div>
+      <h2>Hẹn gặp nhau nhé! 🥰</h2>
 
       <div class="ticket">
         <div class="ticket-row">
           <span class="ticket-label">Ngày hẹn</span>
-          <span class="ticket-value">CN, 29
-            /11/2026</span>
+          <span class="ticket-value">CN, 29/11/2026</span>
         </div>
         <div class="ticket-row">
           <span class="ticket-label">Thời gian</span>
@@ -422,8 +421,8 @@
         </div>
       </div>
 
-      <div class="pickup-line" id="pickupLine">I'll pick you up at --:--</div>
-      <div class="cant-wait">Can't wait to see you</div>
+      <div class="pickup-line" id="pickupLine">I'll pick you up at --:-- 💕</div>
+      <div class="cant-wait">Can't wait to see you ✨</div>
 
       <div class="send-status" id="sendStatus">Đang gửi thông tin lịch hẹn...</div>
 
@@ -465,11 +464,12 @@
     const sendStatus = document.getElementById("sendStatus");
 
     const noPhrases = [
-      "No",
-      "Are you sure?",
-      "Think again 😉",
-      "Wrong button!",
-      "Click Yes please ✨"
+      "Không 🙅‍♀️",
+      "Chắc chưa? 🤔",
+      "Đừng mà 🥺",
+      "Năn nỉ 🙏",
+      "Cầu xin 😭",
+      "Làm ơn dạ đi 💕"
     ];
 
     let noClickCount = 0;
@@ -484,12 +484,14 @@
     }
 
     noBtn.addEventListener("click", () => {
+      const phraseIndex = Math.min(noClickCount, noPhrases.length - 1);
+      noBtn.textContent = noPhrases[phraseIndex];
       noClickCount++;
-      noBtn.textContent = noPhrases[Math.min(noClickCount, noPhrases.length - 1)];
-      yesScale = Math.min(yesScale + 0.14, 1.5);
+
+      yesScale = Math.min(yesScale + 0.12, 1.5);
       yesBtn.style.transform = `scale(${yesScale})`;
 
-      const offsetX = (noClickCount % 2 === 0 ? 1 : -1) * Math.min(noClickCount * 14, 46);
+      const offsetX = (noClickCount % 2 === 0 ? 1 : -1) * Math.min(noClickCount * 12, 42);
       noBtn.style.transform = `translateX(${offsetX}px)`;
     });
 
@@ -577,7 +579,7 @@
         });
 
         if (res.ok) {
-          sendStatus.textContent = "Đã gửi thông tin lịch hẹn thành công!";
+          sendStatus.textContent = "Đã gửi thông tin lịch hẹn thành công! 💌";
         } else {
           sendStatus.textContent = "Chưa gửi tự động được, mình nhớ kiểm tra lại endpoint nhé.";
         }
@@ -596,7 +598,7 @@
 
       document.getElementById("finalTime").textContent = chosenTime;
       document.getElementById("finalFood").textContent = chosenFood;
-      document.getElementById("pickupLine").textContent = `I'll pick you up at ${chosenTime}`;
+      document.getElementById("pickupLine").textContent = `I'll pick you up at ${chosenTime} 💕`;
       showStep(step4);
 
       await sendDateInfo(dateStr, chosenTime, chosenFood, bossNoteStr);
@@ -604,3 +606,6 @@
   </script>
 </body>
 </html>
+```[cite: 10]
+
+Còn gì cần chỉnh thêm trước khi đẩy lên GitHub nữa không Lucas?
