@@ -378,7 +378,7 @@
     <div class="step" id="step3">
       <div class="badge">step 2 of 2</div>
       <h2>Hôm đó mình ăn gì cho hợp vibe?</h2>
-      <div class="date-tag" id="selectedTimePreview">⏰ Thứ 7, 28/11/2026</div>
+      <div class="date-tag" id="selectedTimePreview">⏰ CN, 29/11/2026</div>
 
       <div class="options-list" id="foodList">
         <div class="chip" data-food="Đồ nướng"><span>🔥 Đồ nướng</span></div>
@@ -409,7 +409,8 @@
       <div class="ticket">
         <div class="ticket-row">
           <span class="ticket-label">Ngày hẹn</span>
-          <span class="ticket-value">Thứ 7, 28/11/2026</span>
+          <span class="ticket-value">CN, 29
+            /11/2026</span>
         </div>
         <div class="ticket-row">
           <span class="ticket-label">Thời gian</span>
@@ -519,7 +520,7 @@
 
     document.getElementById("toStep3Btn").addEventListener("click", () => {
       document.getElementById("selectedTimePreview").textContent =
-        `⏰ ${chosenTime} — Thứ 7, 28/11/2026`;
+        `⏰ ${chosenTime} — CN, 29/11/2026`;
       showStep(step3);
     });
 
@@ -590,7 +591,7 @@
       hasSubmitted = true;
       finishBtn.disabled = true;
 
-      const dateStr = "Thứ 7, 28/11/2026";
+      const dateStr = "CN, 29/11/2026";
       const bossNoteStr = bossInput.value.trim();
 
       document.getElementById("finalTime").textContent = chosenTime;
