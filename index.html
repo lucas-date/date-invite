@@ -347,7 +347,7 @@
       <h1>Cuối tuần này cho anh một cái hẹn với em được hong ? 🥺👉👈</h1>
       <div class="actions">
         <button class="btn-primary" id="yesBtn">Dạ</button>
-        <button class="btn-secondary" id="noBtn">No</button>
+        <button class="btn-secondary" id="noBtn">Không</button>
       </div>
     </div>
 
@@ -421,8 +421,8 @@
         </div>
       </div>
 
-      <div class="pickup-line" id="pickupLine">I'll pick you up at --:-- 💕</div>
-      <div class="cant-wait">Can't wait to see you ✨</div>
+      <div class="pickup-line" id="pickupLine">Vậy chốt kèo --:--</div>
+      <div class="cant-wait">Không cho hủy kèo dưới mọi hình thức, anh hóng gặp em xỉu luôn á</div>
 
       <div class="send-status" id="sendStatus">Đang gửi thông tin lịch hẹn...</div>
 
@@ -464,7 +464,6 @@
     const sendStatus = document.getElementById("sendStatus");
 
     const noPhrases = [
-      "Không 🙅‍♀️",
       "Chắc chưa? 🤔",
       "Đừng mà 🥺",
       "Năn nỉ 🙏",
@@ -574,7 +573,7 @@
             gio_hen: timeStr,
             lua_chon: foodStr,
             goi_y_tu_sep: bossNoteStr || "(Không nhập thêm)",
-            loi_chot: `I'll pick you up at ${timeStr}`
+            loi_chot: `Vậy chốt kèo ${timeStr}`
           })
         });
 
@@ -598,7 +597,7 @@
 
       document.getElementById("finalTime").textContent = chosenTime;
       document.getElementById("finalFood").textContent = chosenFood;
-      document.getElementById("pickupLine").textContent = `I'll pick you up at ${chosenTime} 💕`;
+      document.getElementById("pickupLine").textContent = `Vậy chốt kèo ${chosenTime}`;
       showStep(step4);
 
       await sendDateInfo(dateStr, chosenTime, chosenFood, bossNoteStr);
